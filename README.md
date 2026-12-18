@@ -1,11 +1,8 @@
-
----
-
 # Online Railway Booking System
 
 ## Overview
 
-This project implements a web-based railway booking system using **HTML/JSP** for the front-end, **Java** for application logic, and **MySQL** as the database. The system allows customers to search train schedules, make reservations, and manage accounts. Customer representatives and managers have additional administrative functionalities.
+This project implements a web-based railway booking system using **HTML/JSP** for the front-end, **Java** for application logic, and an embedded **H2** database (MySQL also works). The system allows customers to search train schedules, make reservations, and manage accounts. Customer representatives and managers have additional administrative functionalities.
 
 ## Features
 
@@ -40,7 +37,7 @@ This project implements a web-based railway booking system using **HTML/JSP** fo
 
 ## Database
 
-The MySQL database stores the following main entities:
+The database stores the following main entities:
 
 * **Trains** – unique train ID
 * **Stations** – unique station ID, name, city, state
@@ -58,15 +55,37 @@ The MySQL database stores the following main entities:
 ## Implementation
 
 * Front-end: HTML/JSP
-* Backend: Java, JDBC
-* Database: MySQL hosted on **AWS**
-* The system is deployed on a web server accessible via URL
+* Backend: Java 21, JDBC, Maven, embedded Jetty
+* Database: H2 in memory, created and filled with sample data at start
 
-## Usage - The urls and instances will not be valid due to temporary server hosting. Run the project in local tomcat server and create new local DB from the schema in the project.
+## Run it
 
-1. Access the web application using the provided URL - 
-2. Log in as a **customer**, **customer representative**, or **manager/admin**
-3. Perform tasks according to your role
+Only Java 21 is needed.
 
----
+```
+mvnw.cmd jetty:run        (Windows)
+sh mvnw jetty:run         (Mac/Linux)
+```
 
+Then open http://localhost:8080 and log in:
+
+| Role | Username | Password |
+|---|---|---|
+| Customer | user5 | pass5 |
+| Customer representative | empuser | emppass |
+| Admin | adminuser | adminpass |
+
+The sample trains run on 04/20/2020, for example from East Orange to Hackettstown.
+
+To use MySQL instead, load `src/main/resources/schema-mysql.sql` and set `RAIL_DB_URL`, `RAIL_DB_USER` and `RAIL_DB_PASSWORD`.
+
+## Screenshots
+
+![Home page](docs/home.png)
+![Ticket reservation](docs/customer-reserve.png)
+![Train schedule for employees](docs/employee-schedule.png)
+![Admin menu](docs/admin-home.png)
+
+## Limits
+
+This is coursework. Passwords are stored in plain text and several SQL queries are built from strings, so do not put it on the internet.

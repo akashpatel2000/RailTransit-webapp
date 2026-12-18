@@ -6,6 +6,7 @@
 
 <!DOCTYPE html>
 <html>
+<% if (request.getParameter("origin") == null) { response.sendRedirect("reserve.jsp"); return; } %>
 <head>
 <link rel="stylesheet" href="app.css">
 <style>
