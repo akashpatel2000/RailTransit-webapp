@@ -12,7 +12,7 @@
 <body>
     <div class="login-container">
         <h2>Login</h2>
-        <form action="checkLogin.jsp" method="post">
+        <form action="checkLoginDetails.jsp" method="post">
             <div class="input-group">
                 <i class="fa fa-user"></i>
                 <input type="text" name="username" placeholder="Username" required>

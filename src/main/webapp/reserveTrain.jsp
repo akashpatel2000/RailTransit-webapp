@@ -78,7 +78,7 @@
 						"INSERT INTO Reservation( username, res_date, trainId, transit_line_name, origin_datetime, dest_datetime, origin_stationId, destination_stationID, class, total_fare) VALUES (?, ?, ?,?, ?, ?, ?, ?, ?,?)");
 				stmt.setString(1, username);
 
-				DateTimeFormatter dtf = DateTimeFormatter.ofPattern("yyyy/MM/dd");
+				DateTimeFormatter dtf = DateTimeFormatter.ofPattern("yyyy-MM-dd");
 				LocalDateTime now = LocalDateTime.now();
 				String res_date = dtf.format(now);
 				stmt.setString(2, res_date);
@@ -101,7 +101,8 @@
 				//res_id = "" + (Integer.parseInt(res_id) + 1);
 			}catch (Exception e) {
 				e.printStackTrace();
-				out.println("Error " + e.getMessage());
+				out.println("Sorry, your reservation could not be saved: " + e.getMessage());
+				return;
 			}
 	%>
 	<h6>Your reservation has been made!!! Here is the information
