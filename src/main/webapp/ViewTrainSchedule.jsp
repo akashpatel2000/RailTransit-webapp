@@ -27,6 +27,7 @@ if (transit_line_name != null && trainId != null && routeId != null && station_a
 
 <html>
 <head>
+<link rel="stylesheet" href="app.css">
 <style>
 table, td, th {  
   border: 1px solid #ddd;

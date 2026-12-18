@@ -6,6 +6,7 @@
 <!DOCTYPE html>
 <html>
 <head>
+<link rel="stylesheet" href="app.css">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
 <link rel="stylesheet" href="styles/homepage.css">
@@ -18,15 +19,22 @@ try{
 	Connection conn = new com.railwaysystem.pkg.ApplicationDB().getConnection();
 	Statement st=conn.createStatement();
 		
-		Statement st2 = conn.createStatement();
-		//Get the selected radio button from the index.jsp
+		// Log in with the submitted form, or keep the employee who is already logged in
 		String username = request.getParameter("username");
 		String password = request.getParameter("password");
-
-		String str = "SELECT * FROM Employee WHERE username = '"+ username +"' AND password = '"+ password +"'" ;
-		ResultSet rs1 = st2.executeQuery(str);
+		PreparedStatement st2;
+		if (username != null && password != null) {
+			st2 = conn.prepareStatement("SELECT * FROM Employee WHERE username = ? AND password = ?");
+			st2.setString(1, username);
+			st2.setString(2, password);
+		} else {
+			st2 = conn.prepareStatement("SELECT * FROM Employee WHERE username = ?");
+			st2.setString(1, (String) session.getAttribute("employeeUser"));
+		}
+		ResultSet rs1 = st2.executeQuery();
 
 		if(rs1.next()){
+			session.setAttribute("employeeUser", rs1.getString("username"));
 			out.print("<p>");
 			
 			out.print("WELCOME "+ rs1.getString("username"));

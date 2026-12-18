@@ -1,5 +1,6 @@
 <%@ page language="java" contentType="text/html; charset=ISO-8859-1" pageEncoding="ISO-8859-1"%>
 <%@ page import="java.sql.*" %>
+<link rel="stylesheet" href="app.css">
 <%
 String res_id = request.getParameter("res_id");
 String res_date = request.getParameter("res_date");

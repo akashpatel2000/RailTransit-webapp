@@ -3,6 +3,7 @@
 pageEncoding="ISO-8859-1"%>
 <%@page import="java.sql.*,java.util.*"%>
 
+<link rel="stylesheet" href="app.css">
 <%
 String firstName = request.getParameter("firstName");
 String lastName = request.getParameter("lastName");

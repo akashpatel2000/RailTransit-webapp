@@ -48,6 +48,7 @@ div {
 }
 </style>
 <head>
+<link rel="stylesheet" href="app.css">
 <meta charset="ISO-8859-1">
 <title>SignUp/In</title>
 <script type="text/javascript">

@@ -7,6 +7,7 @@
 <!DOCTYPE html>
 <html>
 <head>
+<link rel="stylesheet" href="app.css">
 <style>
 table, td, th {  
   border: 1px solid #ddd;

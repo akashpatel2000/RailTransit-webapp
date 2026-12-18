@@ -2,6 +2,7 @@
 pageEncoding="ISO-8859-1"%>
 <%@page import="java.sql.*,java.util.*"%>
 
+<link rel="stylesheet" href="app.css">
 <%
 String unique_id = request.getParameter("unique_id");
 String res_id = request.getParameter("res_id");

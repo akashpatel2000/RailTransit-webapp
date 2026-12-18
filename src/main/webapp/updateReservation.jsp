@@ -2,6 +2,7 @@
 <%@page import="java.sql.ResultSet"%>
 <%@page import="java.sql.Statement"%>
 <%@page import="java.sql.Connection"%>
+<link rel="stylesheet" href="app.css">
 <%
 String res_id = request.getParameter("res_id");
 if (res_id == null) {

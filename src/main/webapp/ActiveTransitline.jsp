@@ -12,6 +12,7 @@ function toTransitPage(myMessage) {
 }
 </script>
     <head>
+<link rel="stylesheet" href="app.css">
         <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
         <title> Trains | TrainTicketReservationSystem</title>
     </head>

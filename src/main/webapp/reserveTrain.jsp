@@ -6,6 +6,7 @@
 <!DOCTYPE html>
 <html>
 <head>
+<link rel="stylesheet" href="app.css">
 <meta charset="ISO-8859-1">
 <title>Reserve Train</title>
 <script type="text/javascript">

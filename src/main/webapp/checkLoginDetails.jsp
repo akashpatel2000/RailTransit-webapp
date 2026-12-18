@@ -7,6 +7,7 @@
 <!DOCTYPE html>
 <html>
 <head>
+<link rel="stylesheet" href="app.css">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
 <link rel="stylesheet" href="styles/homepage.css">
@@ -39,6 +40,7 @@
     else if (rs2.next()) {
         session.setAttribute("user", userid); // the username will be stored in the session
         
+        session.setAttribute("employeeUser", rs2.getString("username"));
         out.print("WELCOME "+ rs2.getString("username"));
 		 // take care of duplicates while entering
 		

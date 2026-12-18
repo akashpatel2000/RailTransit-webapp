@@ -2,6 +2,7 @@
 pageEncoding="ISO-8859-1"%>
 <%@page import="java.sql.*,java.util.*"%>
 
+<link rel="stylesheet" href="app.css">
 <%
 String transit_line_name = request.getParameter("transit_line_name");
 String trainId = request.getParameter("trainId");
